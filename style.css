@@ -1,0 +1,279 @@
+:root {
+    --ink: #14171C;
+    --ink-raised: #1B1F26;
+    --paper: #EDE6D8;
+    --paper-muted: #A6A093;
+    --gold: #C9A227;
+    --gold-soft: #E4C766;
+    --rust: #A6432F;
+    --rule: #3A3F47;
+    --rule-soft: #2A2E35;
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--ink);
+    color: var(--paper);
+    font-family: 'Source Serif 4', serif;
+    min-height: 100vh;
+  }
+
+  body {
+    display: flex;
+    justify-content: center;
+    padding: 56px 20px 80px;
+    background-image:
+      radial-gradient(circle at 15% 8%, rgba(201,162,39,0.06), transparent 40%),
+      radial-gradient(circle at 85% 92%, rgba(166,67,47,0.05), transparent 45%);
+  }
+
+  .page {
+    width: 100%;
+    max-width: 680px;
+  }
+
+  .masthead {
+    text-align: center;
+    margin: 34px 0 40px;
+  }
+
+  .masthead h1 {
+    font-family: 'Fraunces', serif;
+    font-weight: 700;
+    font-size: clamp(40px, 7vw, 58px);
+    letter-spacing: -0.01em;
+    margin: 0;
+    color: var(--paper);
+  }
+
+  .masthead .tagline {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-top: 10px;
+  }
+
+  /* Search — styled as the entry line you'd type at the top of a lookup */
+  .search-bar {
+    display: flex;
+    gap: 0;
+    border: 1px solid var(--rule);
+    background: var(--ink-raised);
+    border-radius: 2px;
+    overflow: hidden;
+    transition: border-color 0.2s ease;
+  }
+
+  .search-bar:focus-within {
+    border-color: var(--gold);
+  }
+
+  #search-input {
+    flex: 1;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: var(--paper);
+    font-family: 'Fraunces', serif;
+    font-size: 20px;
+    padding: 16px 18px;
+  }
+
+  #search-input::placeholder {
+    color: var(--paper-muted);
+    font-style: italic;
+  }
+
+  #submit-search {
+    background: var(--gold);
+    color: var(--ink);
+    border: none;
+    padding: 0 26px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.15s ease;
+  }
+
+  #submit-search:hover { background: var(--gold-soft); }
+  #submit-search:active { transform: translateY(1px); }
+  #submit-search:focus-visible,
+  #search-input:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 2px;
+  }
+
+  /* Results */
+  #search-results {
+    margin-top: 44px;
+  }
+
+  #search-results.hidden { display: none; }
+
+  .status-line {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    color: var(--paper-muted);
+    letter-spacing: 0.04em;
+    text-align: center;
+    padding: 30px 0;
+  }
+
+  .status-line.error {
+    color: var(--rust);
+  }
+
+  .entry {
+    animation: rise 0.35s ease both;
+  }
+
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .entry-head {
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+    flex-wrap: wrap;
+    border-bottom: 1px solid var(--rule);
+    padding-bottom: 18px;
+    margin-bottom: 22px;
+  }
+
+  .entry-word {
+    font-family: 'Fraunces', serif;
+    font-weight: 700;
+    font-size: 40px;
+    color: var(--paper);
+    margin: 0;
+  }
+
+  .phonetic-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 14px;
+    color: var(--gold-soft);
+    background: var(--ink-raised);
+    border: 1px solid var(--rule);
+    border-radius: 999px;
+    padding: 5px 8px 5px 14px;
+  }
+
+  .play-btn {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    border: 1px solid var(--gold);
+    background: transparent;
+    color: var(--gold);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    padding: 0;
+    line-height: 1;
+    transition: background 0.15s ease, color 0.15s ease;
+  }
+
+  .play-btn:hover { background: var(--gold); color: var(--ink); }
+  .play-btn:disabled { opacity: 0.35; cursor: default; }
+  .play-btn:disabled:hover { background: transparent; color: var(--gold); }
+
+  /* The dictionary — vertical rule that carries sense numbers, like the margin of a printed page */
+  .sense-block {
+    display: grid;
+    grid-template-columns: 34px 1fr;
+    column-gap: 14px;
+    margin-bottom: 30px;
+  }
+
+  .sense-block .pos-label {
+    grid-column: 1 / -1;
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-weight: 500;
+    font-size: 16px;
+    color: var(--gold-soft);
+    margin-bottom: 10px;
+    padding-bottom: 4px;
+    border-bottom: 1px dotted var(--rule);
+  }
+
+  .sense-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    color: var(--paper-muted);
+    text-align: right;
+    padding-top: 2px;
+    border-right: 1px solid var(--rule-soft);
+    padding-right: 12px;
+  }
+
+  .sense-body {
+    padding-bottom: 16px;
+  }
+
+  .sense-body .definition {
+    font-size: 17px;
+    line-height: 1.55;
+    color: var(--paper);
+    margin: 0 0 6px;
+  }
+
+  .sense-body .example {
+    font-style: italic;
+    color: var(--paper-muted);
+    font-size: 15px;
+    line-height: 1.5;
+    margin: 0 0 6px;
+  }
+
+  .sense-body .synonyms {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.02em;
+    color: var(--gold-soft);
+  }
+
+  .sense-body .synonyms span.label {
+    color: var(--paper-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    margin-right: 6px;
+  }
+
+  .source-line {
+    margin-top: 28px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    color: var(--paper-muted);
+    text-align: right;
+    text-transform: uppercase;
+  }
+
+  .source-line a {
+    color: var(--paper-muted);
+  }
+
+  @media (max-width: 480px) {
+    .entry-word { font-size: 32px; }
+    .sense-block { grid-template-columns: 26px 1fr; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .entry { animation: none; }
+  }
