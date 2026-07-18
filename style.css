@@ -58,7 +58,6 @@
     margin-top: 10px;
   }
 
-  /* Search — styled as the entry line you'd type at the top of a lookup */
   .search-bar {
     display: flex;
     gap: 0;
@@ -192,7 +191,6 @@
   .play-btn:disabled { opacity: 0.35; cursor: default; }
   .play-btn:disabled:hover { background: transparent; color: var(--gold); }
 
-  /* The dictionary — vertical rule that carries sense numbers, like the margin of a printed page */
   .sense-block {
     display: grid;
     grid-template-columns: 34px 1fr;
